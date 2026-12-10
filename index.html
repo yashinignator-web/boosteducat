@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>DDX Fitness — Бесплатный гостевой визит и подбор тарифа</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://yandex.ru"></script>
+</head>
+<body>
+
+    <div class="urgency-bar">
+        🔥 Спецпредложение сгорит через <span id="timer">14:59</span> — осталось 4 бесплатных пропуска на сегодня!
+    </div>
+
+    <header>
+        <div class="container header-inner">
+            <div class="logo">DDX <span>FITNESS</span></div>
+            <button type="button" class="btn-small" onclick="openModal()">Забрать пропуск</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="badge">⚡ Успей забронировать до повышения цен</div>
+            <h1>Фитнес премиум-уровня <span>с SPA-зоной</span> без переплат</h1>
+            <p>Огромный тренажерный зал, 50+ групповых программ, финская сауна и хаммам с помесячной оплатой. Забери бесплатный тестовый день прямо сейчас!</p>
+            <button type="button" class="btn-main" onclick="openModal()">Забрать бесплатный день 🔥</button>
+            <div class="spots-left">● Сейчас на сайте 19 человек смотрят это предложение</div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Что ждет тебя внутри клуба</h2>
+            <div class="grid-3">
+                <div class="photo-card">
+                    <img src="images/gym.jpeg" alt="Тренажерный зал">
+                    <div class="photo-card-body">
+                        <h3>Топовые тренажеры</h3>
+                        <p>Итальянское оборудование Technogym, свободные веса и мощная кардиозона без очередей.</p>
+                    </div>
+                </div>
+                <div class="photo-card">
+                    <img src="images/spa.jpeg" alt="SPA-зона">
+                    <div class="photo-card-body">
+                        <h3>SPA-зона и хаммам</h3>
+                        <p>Восстанавливайся после тренировки в горячей финской сауне или турецком хаммаме.</p>
+                    </div>
+                </div>
+                <div class="photo-card">
+                    <img src="images/group.jpeg" alt="Групповые тренировки">
+                    <div class="photo-card-body">
+                        <h3>Групповой драйв</h3>
+                        <p>Йога, функциональный тренинг, танцы и силовые классы с заряженными тренерами.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tariffs">
+        <div class="container">
+            <h2 class="section-title">Выбери свой формат</h2>
+            <div class="grid-3">
+                <div class="tariff-card">
+                    <div>
+                        <h3>Light</h3>
+                        <p class="tariff-desc">Базовый доступ для самостоятельных тренировок</p>
+                        <ul class="tariff-list">
+                            <li>Безлимитный тренажерный зал</li>
+                            <li>Анализ состава тела InBody</li>
+                            <li>Вводная тренировка с тренером</li>
+                        </ul>
+                    </div>
+                    <button type="button" class="btn-outline" onclick="openModal()">Забронировать Light</button>
+                </div>
+
+                <div class="tariff-card popular">
+                    <div class="tariff-tag">ОСТАЛОСЬ 4 МЕСТА</div>
+                    <div>
+                        <h3>Infinity</h3>
+                        <p class="tariff-desc">Максимум возможностей, SPA и доступ во все клубы</p>
+                        <ul class="tariff-list">
+                            <li>Все клубы сети без ограничений</li>
+                            <li>SPA-зона: сауна и хаммам</li>
+                            <li>Все групповые тренировки</li>
+                            <li>Семейный доступ для близких</li>
+                        </ul>
+                    </div>
+                    <button type="button" class="btn-main btn-full" onclick="openModal()">Забрать Infinity</button>
+                </div>
+
+                <div class="tariff-card">
+                    <div>
+                        <h3>Smart</h3>
+                        <p class="tariff-desc">Зал + групповые программы</p>
+                        <ul class="tariff-list">
+                            <li>Безлимитный тренажерный зал</li>
+                            <li>Более 50 групповых программ</li>
+                            <li>Анализ состава тела InBody</li>
+                        </ul>
+                    </div>
+                    <button type="button" class="btn-outline" onclick="openModal()">Забронировать Smart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-section" id="booking">
+        <div class="container">
+            <div class="form-wrapper">
+                <h2>Зафиксируй спеццену и гостевой визит</h2>
+                <p>Заполни короткую форму ниже, пока действует таймер — менеджер закрепит за тобой бесплатный визит и бонус при подключении.</p>
+                <div class="yandex-form-container">
+                    <iframe src="https://yandex.ru" frameborder="0" name="ya-form-6b1578d66d2d73fdc5f9eb5c"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 DDX Fitness. Информационный лендинг. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Всплывающее модальное окно -->
+    <div class="modal-overlay" id="promoModal">
+        <div class="modal-box">
+            <button type="button" class="modal-close" onclick="closeModal()">×</button>
+            <div class="modal-hot-badge">⏰ Предложение ограничено</div>
+            <h2>Забери бесплатный визит + скидку, пока не сгорело</h2>
+            <p>Осталось всего 4 свободных пропуска на сегодня. Оставь контакты за 15 секунд, чтобы забронировать место:</p>
+            <div class="yandex-form-container">
+                <iframe src="https://yandex.ru" frameborder="0" name="ya-form-6b1578d66d2d73fdc5f9eb5c"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('promoModal');
+
+        function openModal() {
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        setTimeout(function() {
+            if (!sessionStorage.getItem('modalShown')) {
+                openModal();
+                sessionStorage.setItem('modalShown', 'true');
+            }
+        }, 7000);
+
+        let timeLeft = 15 * 60;
+        const timerEl = document.getElementById('timer');
+        setInterval(function() {
+            if (timeLeft <= 0) timeLeft = 15 * 60;
+            timeLeft--;
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+            const secs = String(timeLeft % 60).padStart(2, '0');
+            timerEl.textContent = `${mins}:${secs}`;
+        }, 1000);
+    </script>
+
+</body>
+</html>
+
