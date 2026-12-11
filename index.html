@@ -1,25 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <!-- Yandex.Metrika counter -->
-    <script type="text/javascript">
-        (function(m,e,t,r,i,k,a){
-            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-            m[i].l=1*new Date();
-            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-        })(window, document,'script','https://yandex.ru', 'ym');
-
-        ym(114995201, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-    </script>
-    <noscript><div><img src="https://yandex.ru" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-    <!-- /Yandex.Metrika counter -->
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-    <title>DDX Fitness — Бесплатный гостевой визит и подбор тарифа</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="https://yandex.ru"></script>
+    
 </head>
 <body>
 
@@ -127,7 +109,8 @@
                 <h2>Зафиксируй спеццену и гостевой визит</h2>
                 <p>Заполни короткую форму ниже, пока действует таймер — менеджер закрепит за тобой бесплатный визит и бонус при подключении.</p>
                 <div class="yandex-form-container">
-                    <iframe src="https://yandex.ru" frameborder="0" name="ya-form-6b1578d66d2d73fdc5f9eb5c"></iframe>
+                   <iframe src="https://yandex.ru" frameborder="0" name="ya-form-6b1578d66d2d73fdc5f9eb5c" width="650"></iframe>
+
                 </div>
             </div>
         </div>
@@ -147,7 +130,8 @@
             <h2>Забери бесплатный визит + скидку, пока не сгорело</h2>
             <p>Осталось всего 4 свободных пропуска на сегодня. Оставь контакты за 15 секунд, чтобы забронировать место:</p>
             <div class="yandex-form-container">
-                <iframe src="https://yandex.ru" frameborder="0" name="ya-form-6b1578d66d2d73fdc5f9eb5c"></iframe>
+                <iframe src="https://yandex.ru" frameborder="0" name="ya-form-6b1578d66d2d73fdc5f9eb5c" width="650"></iframe>
+
             </div>
         </div>
     </div>
@@ -185,6 +169,8 @@
             const secs = String(timeLeft % 60).padStart(2, '0');
             timerEl.textContent = `${mins}:${secs}`;
         }, 1000);
+    timerEl.textContent = `${mins}:${secs}`;
+}, 1000);
     </script>
 
 </body>
