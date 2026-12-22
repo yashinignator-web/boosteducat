@@ -79,18 +79,19 @@
     По нашей заявке: <span class="new-price">спеццена + бонус на вступительный</span>
   </div>
 
-  <button class="btn-submit" onclick="sendLead()">Занять место в десятке</button>
+  <button type="button" class="btn-submit" onclick="sendLead()">Занять место в десятке</button>
 </div>
 
 <script>
-  vkBridge.send('VKWebAppInit');
-
   let userData = { id: '', first_name: '', last_name: '' };
   let selectedTariff = 'Infinity';
 
-  vkBridge.send('VKWebAppGetUserInfo').then(data => {
-    userData = data;
-  }).catch(() => {});
+  if (typeof vkBridge !== 'undefined') {
+    vkBridge.send('VKWebAppInit').catch(() => {});
+    vkBridge.send('VKWebAppGetUserInfo').then(data => {
+      userData = data;
+    }).catch(() => {});
+  }
 
   function selectTariff(tariff) {
     selectedTariff = tariff;
@@ -122,15 +123,20 @@
     const userName = userData.first_name ? `${userData.first_name} ${userData.last_name}` : 'Клиент';
 
     const text = `Привет! Хочу занять место в десятке на корпоративный DDX:\n• Имя: ${userName}\n• Город: ${cityName}\n• Клуб: ${club}\n• Тариф: ${selectedTariff}`;
-    
-    vkBridge.send('VKWebAppCopyText', { text: text }).catch(() => {
-      if (navigator.clipboard) navigator.clipboard.writeText(text);
-    });
 
-    alert('Текст заявки скопирован! Если он не подставится в чат автоматически — просто нажмите «Вставить» и отправьте.');
+    if (typeof vkBridge !== 'undefined') {
+      vkBridge.send('VKWebAppCopyText', { text: text }).catch(() => {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
 
     const url = `https://vk.me{encodeURIComponent(text)}`;
-    window.open(url, '_blank');
+
+    if (window.top) {
+      window.top.location.href = url;
+    } else {
+      window.location.href = url;
+    }
   }
 </script>
 
