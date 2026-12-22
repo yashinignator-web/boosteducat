@@ -4,34 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Корпоратив DDX | Заявка в десятку</title>
-  <script src="https://jsdelivr.net"></script>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
     body { margin: 0; padding: 16px; background: #141414; color: #fff; }
     .card { background: #1f1f1f; border-radius: 16px; padding: 20px; max-width: 440px; margin: 0 auto; border: 1px solid #2e2e2e; }
     h1 { font-size: 20px; margin: 0 0 8px; line-height: 1.3; }
     .sub { font-size: 14px; color: #a0a0a0; margin-bottom: 18px; }
-    
     .progress-box { background: #292929; padding: 14px; border-radius: 12px; margin-bottom: 18px; }
     .progress-top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
     .progress-top span { color: #ff5500; }
     .bar-bg { background: #3d3d3d; height: 10px; border-radius: 6px; overflow: hidden; }
     .bar-fill { background: linear-gradient(90deg, #ff5500, #ff8800); height: 100%; width: 80%; border-radius: 6px; }
-    
     label { display: block; font-size: 13px; color: #bbb; margin-bottom: 6px; margin-top: 14px; }
     select, input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #3a3a3a; background: #292929; color: #fff; font-size: 15px; outline: none; }
     select:focus, input:focus { border-color: #ff5500; }
-    
     .tariffs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
     .t-btn { padding: 12px; border-radius: 10px; border: 1px solid #3a3a3a; background: #292929; color: #fff; text-align: center; cursor: pointer; transition: 0.2s; }
     .t-btn.active { border-color: #ff5500; background: rgba(255, 85, 0, 0.15); }
     .t-name { font-weight: 700; font-size: 15px; display: block; }
     .t-desc { font-size: 11px; color: #aaa; margin-top: 3px; display: block; }
-
     .price-box { background: #252525; border-left: 3px solid #ff5500; padding: 12px; border-radius: 8px; margin-top: 16px; font-size: 14px; line-height: 1.45; }
     .old-price { text-decoration: line-through; color: #888; }
     .new-price { color: #4bb34b; font-weight: 700; font-size: 15px; }
-
     .btn-submit { width: 100%; margin-top: 20px; padding: 14px; border: none; border-radius: 12px; background: #ff5500; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
     .btn-submit:active { transform: scale(0.98); }
   </style>
@@ -83,15 +77,7 @@
 </div>
 
 <script>
-  var userData = { id: '', first_name: '', last_name: '' };
   var selectedTariff = 'Infinity';
-
-  if (typeof vkBridge !== 'undefined') {
-    vkBridge.send('VKWebAppInit').catch(function() {});
-    vkBridge.send('VKWebAppGetUserInfo').then(function(data) {
-      userData = data;
-    }).catch(function() {});
-  }
 
   function selectTariff(tariff) {
     selectedTariff = tariff;
@@ -120,21 +106,13 @@
     var citySelect = document.getElementById('city');
     var cityName = citySelect.options[citySelect.selectedIndex].text;
     var club = document.getElementById('club').value.trim() || 'Не указан';
-    var userName = userData.first_name ? (userData.first_name + ' ' + userData.last_name) : 'Клиент';
 
     var text = 'Привет! Хочу занять место в десятке на корпоративный DDX:\n' +
-               '• Имя: ' + userName + '\n' +
                '• Город: ' + cityName + '\n' +
                '• Клуб: ' + club + '\n' +
                '• Тариф: ' + selectedTariff;
 
-    if (typeof vkBridge !== 'undefined') {
-      vkBridge.send('VKWebAppCopyText', { text: text }).catch(function() {});
-    } else if (navigator.clipboard) {
-      navigator.clipboard.writeText(text).catch(function() {});
-    }
-
-    var targetUrl = 'https://' + 'vk.me/' + 'ddxfitnes?text=' + encodeURIComponent(text);
+    var targetUrl = 'https://vk.me' + encodeURIComponent(text);
 
     if (window.top) {
       window.top.location.href = targetUrl;
