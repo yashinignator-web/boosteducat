@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Корпоратив DDX | Заявка в десятку</title>
-  <script src="https://unpkg.com"></script>
+  <script src="https://jsdelivr.net"></script>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
     body { margin: 0; padding: 16px; background: #141414; color: #fff; }
@@ -83,14 +83,14 @@
 </div>
 
 <script>
-  let userData = { id: '', first_name: '', last_name: '' };
-  let selectedTariff = 'Infinity';
+  var userData = { id: '', first_name: '', last_name: '' };
+  var selectedTariff = 'Infinity';
 
   if (typeof vkBridge !== 'undefined') {
-    vkBridge.send('VKWebAppInit').catch(() => {});
-    vkBridge.send('VKWebAppGetUserInfo').then(data => {
+    vkBridge.send('VKWebAppInit').catch(function() {});
+    vkBridge.send('VKWebAppGetUserInfo').then(function(data) {
       userData = data;
-    }).catch(() => {});
+    }).catch(function() {});
   }
 
   function selectTariff(tariff) {
@@ -101,9 +101,9 @@
   }
 
   function updatePrice() {
-    const city = document.getElementById('city').value;
-    const priceBox = document.getElementById('price-info');
-    let oldPrice = '2 800 ₽/мес';
+    var city = document.getElementById('city').value;
+    var priceBox = document.getElementById('price-info');
+    var oldPrice = '2 800 ₽/мес';
 
     if (city === 'spb') {
       oldPrice = selectedTariff === 'Infinity' ? '2 800 ₽/мес' : '3 500 ₽/мес';
@@ -113,29 +113,33 @@
       oldPrice = selectedTariff === 'Infinity' ? 'от 2 500 ₽/мес' : 'от 3 100 ₽/мес';
     }
 
-    priceBox.innerHTML = `Обычная цена в клубе: <span class="old-price">${oldPrice}</span><br>По нашей заявке: <span class="new-price">спеццена + бонус на вступительный</span>`;
+    priceBox.innerHTML = 'Обычная цена в клубе: <span class="old-price">' + oldPrice + '</span><br>По нашей заявке: <span class="new-price">спеццена + бонус на вступительный</span>';
   }
 
   function sendLead() {
-    const citySelect = document.getElementById('city');
-    const cityName = citySelect.options[citySelect.selectedIndex].text;
-    const club = document.getElementById('club').value.trim() || 'Не указан';
-    const userName = userData.first_name ? `${userData.first_name} ${userData.last_name}` : 'Клиент';
+    var citySelect = document.getElementById('city');
+    var cityName = citySelect.options[citySelect.selectedIndex].text;
+    var club = document.getElementById('club').value.trim() || 'Не указан';
+    var userName = userData.first_name ? (userData.first_name + ' ' + userData.last_name) : 'Клиент';
 
-    const text = `Привет! Хочу занять место в десятке на корпоративный DDX:\n• Имя: ${userName}\n• Город: ${cityName}\n• Клуб: ${club}\n• Тариф: ${selectedTariff}`;
+    var text = 'Привет! Хочу занять место в десятке на корпоративный DDX:\n' +
+               '• Имя: ' + userName + '\n' +
+               '• Город: ' + cityName + '\n' +
+               '• Клуб: ' + club + '\n' +
+               '• Тариф: ' + selectedTariff;
 
     if (typeof vkBridge !== 'undefined') {
-      vkBridge.send('VKWebAppCopyText', { text: text }).catch(() => {});
+      vkBridge.send('VKWebAppCopyText', { text: text }).catch(function() {});
     } else if (navigator.clipboard) {
-      navigator.clipboard.writeText(text).catch(() => {});
+      navigator.clipboard.writeText(text).catch(function() {});
     }
 
-    const url = `https://vk.me{encodeURIComponent(text)}`;
+    var targetUrl = 'https://' + 'vk.me/' + 'ddxfitnes?text=' + encodeURIComponent(text);
 
     if (window.top) {
-      window.top.location.href = url;
+      window.top.location.href = targetUrl;
     } else {
-      window.location.href = url;
+      window.location.href = targetUrl;
     }
   }
 </script>
