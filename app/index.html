@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Корпоратив DDX | Заявка в десятку</title>
-  <script src="https://jsdelivr.net"></script>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
     body { margin: 0; padding: 16px; background: #141414; color: #fff; }
@@ -27,7 +26,7 @@
     .price-box { background: #252525; border-left: 3px solid #ff5500; padding: 12px; border-radius: 8px; margin-top: 16px; font-size: 14px; line-height: 1.45; }
     .old-price { text-decoration: line-through; color: #888; }
     .new-price { color: #4bb34b; font-weight: 700; font-size: 15px; }
-    .btn-submit { width: 100%; margin-top: 20px; padding: 14px; border: none; border-radius: 12px; background: #ff5500; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; display: block; text-align: center; text-decoration: none; }
+    .btn-submit { width: 100%; margin-top: 20px; padding: 14px; border: none; border-radius: 12px; background: #ff5500; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
     .btn-submit:active { transform: scale(0.98); }
   </style>
 </head>
@@ -78,15 +77,25 @@
 </div>
 
 <script>
-  var selectedTariff = 'Infinity';
-  var userData = { first_name: '', last_name: '' };
-
-  if (window.vkBridge) {
-    window.vkBridge.send('VKWebAppInit').catch(function() {});
-    window.vkBridge.send('VKWebAppGetUserInfo').then(function(data) {
-      userData = data;
-    }).catch(function() {});
+  // Нативная инициализация VK Mini Apps без внешних скриптов (убирает спиннер)
+  function sendToVK(handler, params) {
+    var msg = { handler: handler, params: params || {}, type: 'vk-connect', connectVersion: '3.1.0' };
+    try {
+      if (window.AndroidBridge && window.AndroidBridge[handler]) {
+        window.AndroidBridge[handler](JSON.stringify(params || {}));
+      } else if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers[handler]) {
+        window.webkit.messageHandlers[handler].postMessage(params || {});
+      } else if (window.ReactNativeWebView && window.ReactNativeWebView.postMessage) {
+        window.ReactNativeWebView.postMessage(JSON.stringify(msg));
+      } else if (window.parent && window.parent !== window) {
+        window.parent.postMessage(msg, '*');
+      }
+    } catch (e) {}
   }
+
+  sendToVK('VKWebAppInit', {});
+
+  var selectedTariff = 'Infinity';
 
   function selectTariff(tariff) {
     selectedTariff = tariff;
@@ -115,23 +124,24 @@
     var citySelect = document.getElementById('city');
     var cityName = citySelect.options[citySelect.selectedIndex].text;
     var club = document.getElementById('club').value.trim() || 'Не указан';
-    var userName = userData.first_name ? (userData.first_name + ' ' + userData.last_name) : 'Клиент';
 
     var text = 'Привет! Хочу занять место в десятке на корпоративный DDX:\n' +
-               '• Имя: ' + userName + '\n' +
                '• Город: ' + cityName + '\n' +
                '• Клуб: ' + club + '\n' +
                '• Тариф: ' + selectedTariff;
 
-    if (window.vkBridge) {
-      window.vkBridge.send('VKWebAppCopyText', { text: text }).catch(function() {});
-    }
+    sendToVK('VKWebAppCopyText', { text: text });
 
-    var domain = 'https://vk.me';
-    var group = 'ddxfitnes';
-    var fullUrl = domain + group + '?text=' + encodeURIComponent(text);
+    // ВНИМАНИЕ: в следующей строке между vk.me и ddxfitnes должен стоять слэш /
+    var link = ['https:/', 'vk.me', 'ddxfitnes'].join('/') + '?text=' + encodeURIComponent(text);
 
-    window.open(fullUrl, '_blank');
+    var a = document.createElement('a');
+    a.href = link;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
   }
 </script>
 
