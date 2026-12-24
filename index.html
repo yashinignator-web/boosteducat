@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
     <title>DDX Fitness — Бесплатный гостевой визит и подбор тарифа</title>
     <link rel="stylesheet" href="style.css">
-
+<script type="text/javascript" src="https://vk.com/js/api/openapi.js?169"></script>
     <!-- VK Bridge (обязательно для мини-приложения VK) -->
     <script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"></script>
 
@@ -197,6 +197,16 @@
             console.error('VK Bridge не загружен');
         }
     </script>
-
+<!-- Виджет сообщений ВК -->
+  <script type="text/javascript" src="https://vk.com"></script>
+  <div id="vk_community_messages"></div>
+  <script type="text/javascript">
+    VK.Widgets.CommunityMessages("vk_community_messages", 182021010, {
+      expanded: "0",
+      widgetPosition: "left",
+      buttonType: "blue_circle",
+      tooltipButtonText: "🔥 Помощь с набором группы и расчёт скидки 20%"
+    });
+  </script>
 </body>
 </html>
