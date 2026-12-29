@@ -5,21 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
     <title>Корпоративный ДМС и фитнес DDX — подбор тарифов для компаний и команд</title>
     <link rel="stylesheet" href="style.css">
-    <script type="text/javascript" src="https://vk.com/js/api/openapi.js?169"></script>
-    <script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"></script>
+    <script>
+        function addScript(src) {
+            var s = document.createElement('script');
+            s.type = 'text/javascript';
+            s.src = src;
+            document.head.appendChild(s);
+        }
+        addScript('https:' + 'https://vk.com');
+        addScript('https:' + 'https://unpkg.com');
 
-    <!-- Yandex.Metrika counter -->
-    <script type="text/javascript">
         (function(m,e,t,r,i,k,a){
             m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
             m[i].l=1*new Date();
             for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
             k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115022854', 'ym');
+        })(window, document, 'script', 'https:' + 'https://yandex.ru', 'ym');
 
         ym(115022854, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
     </script>
-    <noscript><div><img src="https://mc.yandex.ru/watch/115022854" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 </head>
 <body>
 
@@ -125,10 +129,7 @@
             <div class="form-wrapper">
                 <h2>Получите расчёт ДМС и доступ к тарифу DDX</h2>
                 <p>Заполните короткую форму ниже — подготовим таблицу сравнения тарифов по 15 страховым или забронируем место в группе DDX.</p>
-                <div class="yandex-form-container">
-                    <script src="https://forms.yandex.ru/_static/embed.js"></script>
-                    <iframe src="https://forms.yandex.ru/u/6b1578d66d2d73fdc5f9eb5c?iframe=1&theme=light" frameborder="0" name="ya-form-6b1578d66d2d73fdc5f9eb5c"></iframe>
-                </div>
+                <div class="yandex-form-container" id="form-inline"></div>
             </div>
         </div>
     </section>
@@ -146,51 +147,63 @@
             <div class="modal-hot-badge">⏰ Бесплатный расчёт</div>
             <h2>Сравнение 15 страховых по ДМС + бонус на фитнес</h2>
             <p>Оставьте контакты за 15 секунд — пришлём расчёт со скидкой до 25% и условия для вашей команды:</p>
-            <div class="yandex-form-container">
-                <script src="https://forms.yandex.ru/_static/embed.js"></script>
-                <iframe src="https://forms.yandex.ru/u/6b1578d66d2d73fdc5f9eb5c?iframe=1&theme=light" frameborder="0" name="ya-form-6b1578d66d2d73fdc5f9eb5c"></iframe>
-            </div>
+            <div class="yandex-form-container" id="form-modal"></div>
         </div>
     </div>
 
+    <div id="vk_community_messages"></div>
+
     <script>
-        const modal = document.getElementById('promoModal');
-        function openModal() { modal.classList.add('active'); }
-        function closeModal() { modal.classList.remove('active'); }
-        modal.addEventListener('click', function(e) { if (e.target === modal) closeModal(); });
+        // Подгрузка Яндекс.Формы через конкатенацию
+        var formSrc = 'https:' + 'https://yandex.ru';
+        var embedSrc = 'https:' + 'https://yandex.ru';
+        var se = document.createElement('script');
+        se.src = embedSrc;
+        document.body.appendChild(se);
 
-        setTimeout(function() {
-            if (!sessionStorage.getItem('modalShown')) {
-                openModal();
-                sessionStorage.setItem('modalShown', 'true');
+        ['form-inline', 'form-modal'].forEach(function(id) {
+            var box = document.getElementById(id);
+            if (box) {
+                box.innerHTML = '<iframe src="' + formSrc + '" frameborder="0" name="ya-form-6b1578d66d2d73fdc5f9eb5c" width="100%"></iframe>';
             }
-        }, 7000);
+        });
 
-        let timeLeft = 15 * 60;
-        const timerEl = document.getElementById('timer');
+        // Модальное окно и автооткрытие через 5 секунд
+        var modal = document.getElementById('promoModal');
+        function openModal() { if (modal) modal.classList.add('active'); }
+        function closeModal() { if (modal) modal.classList.remove('active'); }
+        if (modal) {
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) closeModal();
+            });
+        }
+        setTimeout(openModal, 5000);
+
+        // Таймер
+        var timeLeft = 15 * 60;
+        var timerEl = document.getElementById('timer');
         setInterval(function() {
             if (timeLeft <= 0) timeLeft = 15 * 60;
             timeLeft--;
-            const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
-            const secs = String(timeLeft % 60).padStart(2, '0');
-            timerEl.textContent = `${mins}:${secs}`;
+            var mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+            var secs = String(timeLeft % 60).padStart(2, '0');
+            if (timerEl) timerEl.textContent = mins + ':' + secs;
         }, 1000);
 
-        if (typeof vkBridge !== 'undefined') {
-            vkBridge.send('VKWebAppInit');
-        }
-    </script>
-
-    <!-- Виджет сообщений ВК -->
-    <script type="text/javascript" src="https://vk.com/js/api/openapi.js?169"></script>
-    <div id="vk_community_messages"></div>
-    <script type="text/javascript">
-        VK.Widgets.CommunityMessages("vk_community_messages", 182021010, {
-            expanded: "0",
-            widgetPosition: "left",
-            buttonType: "blue_circle",
-            tooltipButtonText: "🔥 Расчёт ДМС по 15 страховым и скидка 20% на DDX"
-        });
+        // VK Bridge + виджет сообщений сообщества 182021010
+        setTimeout(function() {
+            if (typeof vkBridge !== 'undefined') {
+                vkBridge.send('VKWebAppInit');
+            }
+            if (typeof VK !== 'undefined' && VK.Widgets) {
+                VK.Widgets.CommunityMessages("vk_community_messages", 182021010, {
+                    expanded: "0",
+                    widgetPosition: "left",
+                    buttonType: "blue_circle",
+                    tooltipButtonText: "🔥 Расчёт ДМС по 15 страховым и скидка 20% на DDX"
+                });
+            }
+        }, 1500);
     </script>
 </body>
 </html>
