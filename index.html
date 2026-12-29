@@ -1,180 +1,196 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Корпоративный ДМС и фитнес DDX — подбор тарифов для компаний и команд</title>
-  <script type="text/javascript">
-    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-    m[i].l=1*new Date();
-    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-    (window, document, "script", "https://yandex.ru", "ym");
-    ym(115022854, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true });
-  </script>
-  <noscript><div><img src="https://yandex.ru" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-  <style>
-    :root { --bg:#0d0f14; --card:#161a23; --accent:#ff5500; --accent-hover:#ff7733; --text:#fff; --muted:#9ca3af; --border:#262c3a; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
-    .top-bar { background:linear-gradient(90deg,#ff5500,#d93800); text-align:center; padding:10px 16px; font-size:14px; font-weight:600; }
-    .container { max-width:1120px; margin:0 auto; padding:0 20px; }
-    header { display:flex; justify-content:space-between; align-items:center; padding:20px 0; border-bottom:1px solid var(--border); }
-    .logo { font-size:20px; font-weight:800; letter-spacing:0.5px; }
-    .logo span { color:var(--accent); }
-    .btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; padding:12px 24px; border-radius:10px; font-weight:700; border:none; cursor:pointer; font-size:16px; transition:0.2s; }
-    .btn:hover { background:var(--accent-hover); }
-    .btn-outline { background:transparent; border:1px solid var(--accent); color:var(--text); }
-    .btn-outline:hover { background:var(--accent); }
-    .hero { padding:64px 0 48px; text-align:center; max-width:820px; margin:0 auto; }
-    .badge { display:inline-block; background:rgba(255,85,0,0.15); color:#ff8547; padding:6px 14px; border-radius:20px; font-size:14px; font-weight:600; margin-bottom:20px; }
-    .hero h1 { font-size:clamp(28px,4.5vw,46px); line-height:1.15; margin-bottom:20px; font-weight:800; }
-    .hero p { font-size:18px; color:var(--muted); margin-bottom:32px; }
-    .live-counter { margin-top:18px; font-size:14px; color:var(--muted); }
-    .live-counter span { color:#22c55e; font-weight:bold; }
-    section { padding:48px 0; }
-    h2 { text-align:center; font-size:30px; margin-bottom:36px; }
-    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:28px; display:flex; flex-direction:column; position:relative; }
-    .card.featured { border:2px solid var(--accent); box-shadow:0 10px 30px rgba(255,85,0,0.15); }
-    .card-tag { position:absolute; top:-12px; right:20px; background:var(--accent); padding:4px 12px; border-radius:12px; font-size:12px; font-weight:800; }
-    .card img { width:100%; height:180px; object-fit:cover; border-radius:10px; margin-bottom:18px; }
-    .card h3 { font-size:22px; margin-bottom:10px; }
-    .card p.desc { color:var(--muted); font-size:15px; margin-bottom:20px; }
-    .card ul { list-style:none; margin-bottom:24px; flex-grow:1; }
-    .card ul li { padding:6px 0; font-size:15px; color:#e5e7eb; }
-    .card ul li::before { content:"✓ "; color:var(--accent); font-weight:bold; }
-    .form-box { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:40px 28px; max-width:600px; margin:0 auto; text-align:center; }
-    .form-box h2 { margin-bottom:12px; }
-    .form-box p { color:var(--muted); margin-bottom:24px; }
-    .form-group { display:flex; flex-direction:column; gap:14px; }
-    input, select { width:100%; padding:14px 16px; border-radius:10px; border:1px solid var(--border); background:#0d0f14; color:#fff; font-size:16px; }
-    footer { text-align:center; padding:32px 20px; border-top:1px solid var(--border); color:var(--muted); font-size:13px; margin-top:40px; }
-    .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); align-items:center; justify-content:center; padding:20px; z-index:1000; }
-    .modal { background:var(--card); border:1px solid var(--accent); border-radius:18px; padding:32px 24px; max-width:440px; width:100%; position:relative; text-align:center; }
-    .close-btn { position:absolute; top:14px; right:18px; font-size:24px; cursor:pointer; color:var(--muted); background:none; border:none; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Корпоративный ДМС и фитнес DDX — подбор тарифов для компаний и команд</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="text/javascript" src="https://vk.com/js/api/openapi.js?169"></script>
+    <script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"></script>
+
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){
+            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+            m[i].l=1*new Date();
+            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115022854', 'ym');
+
+        ym(115022854, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/115022854" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 </head>
 <body>
-  <div class="top-bar">🔥 Корпоративные программы здоровья на 2027 год — расчёт ДМС по 15 страховым за 15 минут</div>
-  <div class="container">
+
+    <div class="urgency-bar">
+        🔥 Корпоративные программы здоровья на 2027 год — расчёт ДМС по 15 страховым за <span id="timer">14:59</span>!
+    </div>
+
     <header>
-      <div class="logo">CORP HEALTH <span>& DDX</span></div>
-      <a href="#order" class="btn">Получить расчёт</a>
+        <div class="container header-inner">
+            <div class="logo">CORP HEALTH <span>& DDX</span></div>
+            <button type="button" class="btn-small" onclick="openModal()">Получить расчёт</button>
+        </div>
     </header>
-    <div class="hero">
-      <div class="badge">⚡ Для компаний, ИП и сборных групп</div>
-      <h1>Корпоративный ДМС со скидкой до 25% и фитнес DDX без вступительного взноса</h1>
-      <p>Сравним тарифы 15 страховых компаний (РЕСО, АльфаСтрахование, Ингосстрах, ВСК) и поможем снизить налог на прибыль до 6% от ФОТ. Бонусом — закрытый тариф на фитнес для команды без затрат для бюджета фирмы.</p>
-      <a href="#order" class="btn">Рассчитать выгоду 🔥</a>
-      <div class="live-counter"><span>●</span> Сейчас 19 руководителей и HR смотрят условия</div>
+
+    <section class="hero">
+        <div class="container">
+            <div class="badge">⚡ Для компаний, ИП и сборных групп</div>
+            <h1>Корпоративный ДМС <span>со скидкой до 25%</span> и фитнес DDX без вступительного</h1>
+            <p>Сравним тарифы 15 страховых компаний (РЕСО, АльфаСтрахование, Ингосстрах, ВСК) и поможем снизить налог на прибыль до 6% от ФОТ. Бонусом — закрытый тариф на фитнес для команды без затрат для бюджета фирмы.</p>
+            <button type="button" class="btn-main" onclick="openModal()">Рассчитать выгоду 🔥</button>
+            <div class="spots-left">● Сейчас на сайте 19 руководителей и HR смотрят условия</div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Почему выгодно подключать через нас</h2>
+            <div class="grid-3">
+                <div class="photo-card">
+                    <img src="images/gym.jpeg" alt="Сравнение 15 страховых по ДМС">
+                    <div class="photo-card-body">
+                        <h3>Сравнение 15 страховых</h3>
+                        <p>Единая таблица тарифов ДМС от ведущих страховых компаний без навязчивых звонков менеджеров и переплат.</p>
+                    </div>
+                </div>
+                <div class="photo-card">
+                    <img src="images/spa.jpeg" alt="Налоговая выгода ДМС">
+                    <div class="photo-card-body">
+                        <h3>Налоговая выгода до 6% ФОТ</h3>
+                        <p>Расходы на ДМС легально уменьшают налог на прибыль организации, а для ИП доступны полисы от 3 человек.</p>
+                    </div>
+                </div>
+                <div class="photo-card">
+                    <img src="images/group.jpeg" alt="Фитнес DDX со SPA для команды">
+                    <div class="photo-card-body">
+                        <h3>Фитнес DDX со SPA за 0 ₽ для фирмы</h3>
+                        <p>Подключаем сотрудников к закрытому тарифу (экономия до 6 880 ₽ и 0 ₽ вступительный) с оплатой каждым за себя.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="tariffs">
+        <div class="container">
+            <h2 class="section-title">Выберите формат для вашей команды</h2>
+            <div class="grid-3">
+                <div class="tariff-card">
+                    <div>
+                        <h3>Экспресс-ДМС (3–15 чел.)</h3>
+                        <p class="tariff-desc">Быстрый полис здоровья для малого бизнеса и ИП</p>
+                        <ul class="tariff-list">
+                            <li>Приём врачей в частных клиниках и телемедицина 24/7</li>
+                            <li>Экстренная стоматология и вызов врача на дом</li>
+                            <li>Оформление за 1 день по списку сотрудников</li>
+                        </ul>
+                    </div>
+                    <button type="button" class="btn-outline" onclick="openModal()">Рассчитать Экспресс-ДМС</button>
+                </div>
+
+                <div class="tariff-card popular">
+                    <div class="tariff-tag">СКИДКА ДО 25%</div>
+                    <div>
+                        <h3>Корпоративный ДМС (от 15 чел.)</h3>
+                        <p class="tariff-desc">Индивидуальная программа для коллектива под ключ</p>
+                        <ul class="tariff-list">
+                            <li>Расчёт по 15 страховым компаниям в одном файле</li>
+                            <li>Списание расходов в уменьшение налога на прибыль</li>
+                            <li>Персональный куратор на весь срок действия полиса</li>
+                            <li>Пролонгация на специальных условиях</li>
+                        </ul>
+                    </div>
+                    <button type="button" class="btn-main btn-full" onclick="openModal()">Сравнить 15 страховых</button>
+                </div>
+
+                <div class="tariff-card">
+                    <div>
+                        <h3>Фитнес DDX Infinity</h3>
+                        <p class="tariff-desc">Для компаний от 10 чел. и сборных групп (6 и 12 мес.)</p>
+                        <ul class="tariff-list">
+                            <li>Все клубы сети, сауна и хаммам без ограничений</li>
+                            <li>Выгода до 6 880 ₽ на год + 0 ₽ вступительный платёж</li>
+                            <li>Оплата напрямую в приложении DDX по промокоду</li>
+                        </ul>
+                    </div>
+                    <button type="button" class="btn-outline" onclick="openModal()">Записаться в группу DDX</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-section" id="booking">
+        <div class="container">
+            <div class="form-wrapper">
+                <h2>Получите расчёт ДМС и доступ к тарифу DDX</h2>
+                <p>Заполните короткую форму ниже — подготовим таблицу сравнения тарифов по 15 страховым или забронируем место в группе DDX.</p>
+                <div class="yandex-form-container">
+                    <script src="https://forms.yandex.ru/_static/embed.js"></script>
+                    <iframe src="https://forms.yandex.ru/u/6b1578d66d2d73fdc5f9eb5c?iframe=1&theme=light" frameborder="0" name="ya-form-6b1578d66d2d73fdc5f9eb5c"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026–2027 Сервис подбора корпоративного ДМС и фитнес-программ. Оформление страховых полисов производится напрямую через лицензированные страховые компании.</p>
+        </div>
+    </footer>
+
+    <!-- Всплывающее модальное окно -->
+    <div class="modal-overlay" id="promoModal">
+        <div class="modal-box">
+            <button type="button" class="modal-close" onclick="closeModal()">×</button>
+            <div class="modal-hot-badge">⏰ Бесплатный расчёт</div>
+            <h2>Сравнение 15 страховых по ДМС + бонус на фитнес</h2>
+            <p>Оставьте контакты за 15 секунд — пришлём расчёт со скидкой до 25% и условия для вашей команды:</p>
+            <div class="yandex-form-container">
+                <script src="https://forms.yandex.ru/_static/embed.js"></script>
+                <iframe src="https://forms.yandex.ru/u/6b1578d66d2d73fdc5f9eb5c?iframe=1&theme=light" frameborder="0" name="ya-form-6b1578d66d2d73fdc5f9eb5c"></iframe>
+            </div>
+        </div>
     </div>
-    <section>
-      <h2>Почему выгодно подключать через нас</h2>
-      <div class="grid-3">
-        <div class="card">
-          <img src="images/gym.jpeg" alt="Корпоративный ДМС">
-          <h3>Сравнение 15 страховых</h3>
-          <p class="desc">Единая таблица тарифов ДМС от ведущих страховых компаний без навязчивых звонков менеджеров и переплат.</p>
-        </div>
-        <div class="card">
-          <img src="images/spa.jpeg" alt="Налоговая выгода ДМС">
-          <h3>Налоговая выгода до 6% ФОТ</h3>
-          <p class="desc">Расходы на ДМС легально уменьшают налог на прибыль организации, а для ИП доступны коробочные полисы от 3 человек.</p>
-        </div>
-        <div class="card">
-          <img src="images/group.jpeg" alt="Фитнес DDX для команды">
-          <h3>Фитнес DDX со SPA за 0 ₽ для фирмы</h3>
-          <p class="desc">Подключаем сотрудников к закрытому корпоративному тарифу (экономия до 6 880 ₽ и 0 ₽ вступительный) с оплатой каждым за себя.</p>
-        </div>
-      </div>
-    </section>
-    <section>
-      <h2>Выберите формат для вашей команды</h2>
-      <div class="grid-3">
-        <div class="card">
-          <h3>Экспресс-ДМС (от 3 до 15 чел.)</h3>
-          <p class="desc">Быстрый полис здоровья для малого бизнеса и ИП</p>
-          <ul>
-            <li>Приём врачей в частных клиниках и телемедицина 24/7</li>
-            <li>Экстренная стоматология и вызов врача на дом</li>
-            <li>Оформление за 1 день по списку сотрудников</li>
-          </ul>
-          <button class="btn btn-outline" onclick="openModal('Экспресс-ДМС (3–15 чел.)')">Рассчитать Экспресс-ДМС</button>
-        </div>
-        <div class="card featured">
-          <div class="card-tag">СКИДКА ДО 25%</div>
-          <h3>Корпоративный ДМС (от 15 чел.)</h3>
-          <p class="desc">Индивидуальная программа для коллектива под ключ</p>
-          <ul>
-            <li>Расчёт по 15 страховым компаниям в одном файле</li>
-            <li>Списание расходов в уменьшение налога на прибыль</li>
-            <li>Персональный куратор на весь срок действия полиса</li>
-            <li>Пролонгация на специальных условиях</li>
-          </ul>
-          <button class="btn" onclick="openModal('Корпоративный ДМС (от 15 чел.)')">Сравнить 15 страховых</button>
-        </div>
-        <div class="card">
-          <h3>Фитнес DDX Infinity</h3>
-          <p class="desc">Для компаний от 10 чел. и сборных групп (6 и 12 мес.)</p>
-          <ul>
-            <li>Все клубы сети, сауна и хаммам без ограничений</li>
-            <li>Выгода до 6 880 ₽ на год + 0 ₽ вступительный платёж</li>
-            <li>Оплата напрямую в приложении DDX по промокоду</li>
-          </ul>
-          <button class="btn btn-outline" onclick="openModal('Фитнес DDX Infinity')">Записаться в группу DDX</button>
-        </div>
-      </div>
-    </section>
-    <section id="order">
-      <div class="form-box">
-        <h2>Получите расчёт ДМС и доступ к тарифу DDX</h2>
-        <p>Укажите количество сотрудников и удобный контакт — пришлём таблицу сравнения тарифов в мессенджер или на почту.</p>
-        <form class="form-group" onsubmit="handleSubmit(event)">
-          <select name="program" required>
-            <option value="Корпоративный ДМС (от 15 чел.)">Корпоративный ДМС (от 15 человек)</option>
-            <option value="Экспресс-ДМС (3–15 чел.)">Экспресс-ДМС для ИП и малого бизнеса (3–15 чел.)</option>
-            <option value="Фитнес DDX Infinity">Фитнес DDX Infinity со скидкой и 0 ₽ вступительным</option>
-          </select>
-          <input type="text" name="company" placeholder="Название компании / город (или ФИО)" required>
-          <input type="number" name="count" placeholder="Количество человек" min="1" required>
-          <input type="text" name="contact" placeholder="Телефон, Telegram или MAX для отправки расчёта" required>
-          <button type="submit" class="btn">Получить расчёт</button>
-        </form>
-      </div>
-    </section>
-  </div>
-  <footer>
-    © 2026–2027 Сервис подбора корпоративного ДМС и фитнес-программ. Оформление страховых полисов производится напрямую через лицензированные страховые компании.
-  </footer>
-  <div class="modal-overlay" id="modal">
-    <div class="modal">
-      <button class="close-btn" onclick="closeModal()">×</button>
-      <div class="badge">Бесплатный расчёт</div>
-      <h3 id="modal-title" style="margin-bottom:10px;">Расчёт по 15 страховым</h3>
-      <p style="color:var(--muted);font-size:14px;margin-bottom:18px;">Оставьте контакт и количество человек — подготовим сводную таблицу цен без навязчивых звонков.</p>
-      <form class="form-group" onsubmit="handleSubmit(event)">
-        <input type="hidden" id="modal-program" name="program">
-        <input type="text" name="company" placeholder="Компания / город" required>
-        <input type="number" name="count" placeholder="Количество сотрудников" min="1" required>
-        <input type="text" name="contact" placeholder="Телефон, Telegram или MAX" required>
-        <button type="submit" class="btn">Отправить запрос</button>
-      </form>
-    </div>
-  </div>
-  <script>
-    function openModal(name) {
-      document.getElementById('modal-title').innerText = name;
-      document.getElementById('modal-program').value = name;
-      document.getElementById('modal').style.display = 'flex';
-    }
-    function closeModal() { document.getElementById('modal').style.display = 'none'; }
-    function handleSubmit(e) {
-      e.preventDefault();
-      alert('Заявка принята! Мы подготовим расчёт и свяжемся с вами в ближайшее время.');
-      closeModal();
-      e.target.reset();
-    }
-  </script>
+
+    <script>
+        const modal = document.getElementById('promoModal');
+        function openModal() { modal.classList.add('active'); }
+        function closeModal() { modal.classList.remove('active'); }
+        modal.addEventListener('click', function(e) { if (e.target === modal) closeModal(); });
+
+        setTimeout(function() {
+            if (!sessionStorage.getItem('modalShown')) {
+                openModal();
+                sessionStorage.setItem('modalShown', 'true');
+            }
+        }, 7000);
+
+        let timeLeft = 15 * 60;
+        const timerEl = document.getElementById('timer');
+        setInterval(function() {
+            if (timeLeft <= 0) timeLeft = 15 * 60;
+            timeLeft--;
+            const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+            const secs = String(timeLeft % 60).padStart(2, '0');
+            timerEl.textContent = `${mins}:${secs}`;
+        }, 1000);
+
+        if (typeof vkBridge !== 'undefined') {
+            vkBridge.send('VKWebAppInit');
+        }
+    </script>
+
+    <!-- Виджет сообщений ВК -->
+    <script type="text/javascript" src="https://vk.com/js/api/openapi.js?169"></script>
+    <div id="vk_community_messages"></div>
+    <script type="text/javascript">
+        VK.Widgets.CommunityMessages("vk_community_messages", 182021010, {
+            expanded: "0",
+            widgetPosition: "left",
+            buttonType: "blue_circle",
+            tooltipButtonText: "🔥 Расчёт ДМС по 15 страховым и скидка 20% на DDX"
+        });
+    </script>
 </body>
 </html>
